@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>My GameFlix Library</title>
+</head>
+<body>
+<h1>My Game Library</h1>
+
+<ul id="gameList"></ul>
+
+<script>
+  async function loadLibrary() {
+    const token = sessionStorage.getItem("token");
+
+    if (!token) {
+      alert("Please log in first.");
+      return;
+    }
+
+    const response = await fetch("/api/library", {
+      headers: {
+        "Authorization": "Bearer " + token
+      }
+    });
+
+    if (response.ok) {
+      const gameIds = await response.json();
+      const gamesResponse = await fetch("/api/games");
+      const games = await gamesResponse.json();
+
+      const gameNames = {};
+
+      games.forEach(game => {
+        gameNames[game.id] = game.title;
+      });
+
+      const list = document.getElementById("gameList");
+
+      gameIds.forEach(id => {
+        const item = document.createElement("li");
+        item.textContent = gameNames[id] || "Game " + id;
+        list.appendChild(item);
+      });
+    } else {
+      alert("Unable to load library.");
+    }
+  }
+
+  loadLibrary();
+</script>
+
+
+<p><a href="/games">Browse Games</a></p>
+<p><a href="/">Back to Home</a></p>
+</body>
+</html>

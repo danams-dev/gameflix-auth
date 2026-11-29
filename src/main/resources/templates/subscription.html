@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>GameFlix Subscription</title>
+</head>
+<body>
+<h1>GameFlix Subscription</h1>
+
+<p>Subscription Status: <span id="status">Inactive</span></p>
+
+<button id="activateBtn">Activate Subscription</button>
+<button id="cancelBtn">Cancel Subscription</button>
+
+
+<script>
+  const token = sessionStorage.getItem("token");
+
+
+  async function loadSubscriptionStatus() {
+    if (!token) {
+      document.getElementById("status").textContent = "Please log in";
+      return;
+    }
+
+    const response = await fetch("/api/subscription", {
+      headers: {
+        "Authorization": "Bearer " + token
+      }
+    });
+
+    if (response.ok) {
+      document.getElementById("status").textContent = await response.text();
+    } else {
+      document.getElementById("status").textContent = "Unable to load";
+    }
+  }
+
+  loadSubscriptionStatus();
+
+
+  async function updateSubscription(action) {
+    if (!token) {
+      alert("Please log in first.");
+      return;
+    }
+
+    const response = await fetch("/api/subscription/" + action, {
+      method: "POST",
+      headers: {
+        "Authorization": "Bearer " + token
+      }
+    });
+
+    if (response.ok) {
+      document.getElementById("status").textContent = await response.text();
+    } else {
+      alert("Unable to update subscription.");
+    }
+  }
+
+  document.getElementById("activateBtn").onclick = () => updateSubscription("activate");
+  document.getElementById("cancelBtn").onclick = () => updateSubscription("cancel");
+</script>
+
+
+<p><a href="/">Back to Home</a></p>
+</body>
+</html>

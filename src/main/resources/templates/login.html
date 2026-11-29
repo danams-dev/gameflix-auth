@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>GameFlix Login</title>
+</head>
+<body>
+<h1>Login to GameFlix</h1>
+
+<form id="loginForm">
+    <p>
+        <label>Email:</label>
+        <input type="email" name="email" required>
+    </p>
+
+    <p>
+        <label>Password:</label>
+        <input type="password" name="password" required>
+    </p>
+
+    <button type="submit">Login</button>
+</form>
+
+
+<script>
+    document.getElementById("loginForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const user = {
+            email: document.querySelector('[name="email"]').value,
+            password: document.querySelector('[name="password"]').value
+        };
+
+        const response = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(user)
+        });
+
+        if (response.ok) {
+            const data = await response.json();
+            sessionStorage.setItem("token", data.token);
+            alert("Login successful!");
+        } else {
+            alert("Invalid email or password.");
+        }
+    });
+</script>
+
+
+<p><a href="/">Back to Home</a></p>
+</body>
+</html>

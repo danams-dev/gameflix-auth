@@ -25,6 +25,9 @@ import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 import java.util.Base64;
 
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
+import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
+
 // Configures security components for GameFlix, including password encoding
 // and which API endpoints require authentication.
 @Configuration
@@ -72,15 +75,27 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
+                                "/",
+                                "/register",
+                                "/login",
+                                "/games",
+                                "/subscription",
+                                "/library",
+                                "/admin",
+                                "/api/games",
+                                "/gaming.jpeg",
                                 "/api/auth/register",
                                 "/api/auth/login",
                                 "/error"  // allows Spring to return its normal error response when @Valid, etc. fails
                         ).permitAll()
-
+                        .requestMatchers("/api/admin/**").hasAuthority("ADMIN")
                         .anyRequest().authenticated()
                 )
 
-                .oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> {}));
+
+                .oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt ->
+                        jwt.jwtAuthenticationConverter(jwtAuthenticationConverter())
+                ));
 
         return http.build();
     }
@@ -100,4 +115,22 @@ public class SecurityConfig {
 
         return source;
     }
+
+
+    @Bean
+    public JwtAuthenticationConverter jwtAuthenticationConverter() {
+        JwtGrantedAuthoritiesConverter authoritiesConverter =
+                new JwtGrantedAuthoritiesConverter();
+
+        authoritiesConverter.setAuthoritiesClaimName("role");
+        authoritiesConverter.setAuthorityPrefix("");
+
+        JwtAuthenticationConverter converter =
+                new JwtAuthenticationConverter();
+
+        converter.setJwtGrantedAuthoritiesConverter(authoritiesConverter);
+
+        return converter;
+    }
+
 }

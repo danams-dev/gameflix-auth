@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>GameFlix Games</title>
+</head>
+<body>
+<h1>GameFlix Game Catalog</h1>
+
+<ul>
+    <li th:each="game : ${games}">
+        <span th:text="${game.title}"></span>
+        -
+        <span th:text="${game.genre}"></span>
+
+        <button type="button"
+                th:attr="data-game-id=${game.id}"
+                onclick="addToLibrary(this.dataset.gameId)">
+            Add to Library
+        </button>
+    </li>
+</ul>
+
+
+<script>
+    async function addToLibrary(gameId) {
+        const token = sessionStorage.getItem("token");
+
+        if (!token) {
+            alert("Please log in first.");
+            return;
+        }
+
+        const response = await fetch("/api/library/" + gameId, {
+            method: "POST",
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+        if (response.ok) {
+            alert(await response.text());
+        } else {
+            alert("Unable to add game to library.");
+        }
+    }
+</script>
+
+
+<p><a href="/">Back to Home</a></p>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>GameFlix Admin</title>
+</head>
+<body>
+<h1>GameFlix Admin</h1>
+<h2>Add a Game</h2>
+
+<form id="addGameForm">
+  <p>
+    <label>Game Title:</label>
+    <input type="text" name="title" required>
+  </p>
+
+  <p>
+    <label>Genre:</label>
+    <input type="text" name="genre" required>
+  </p>
+
+  <button type="submit">Add Game</button>
+</form>
+
+<script>
+  document.getElementById("addGameForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const token = sessionStorage.getItem("token");
+
+    if (!token) {
+      alert("Please log in first.");
+      return;
+    }
+
+    const game = {
+      title: document.querySelector('[name="title"]').value,
+      genre: document.querySelector('[name="genre"]').value
+    };
+
+    const response = await fetch("/api/admin/games", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + token
+      },
+      body: JSON.stringify(game)
+    });
+
+    if (response.ok) {
+      alert("Game added successfully!");
+      document.getElementById("addGameForm").reset();
+    } else {
+      alert("Unable to add game. Admin access is required.");
+    }
+  });
+</script>
+
+
+<p><a href="/">Back to Home</a></p>
+</body>
+</html>

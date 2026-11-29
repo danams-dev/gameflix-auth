@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Registration</title>
+</head>
+<body>
+<h1>Register for GameFlix</h1>
+
+<form id="registerForm">
+  <p>
+    <label>Name:</label>
+    <input type="text" name="name" required>
+  </p>
+
+  <p>
+    <label>Email:</label>
+    <input type="email" name="email" required>
+  </p>
+
+  <p>
+    <label>Password:</label>
+    <input type="password" name="password" required>
+  </p>
+
+  <button type="submit">Register</button>
+</form>
+
+
+<script>
+  document.getElementById("registerForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const user = {
+      name: document.querySelector('[name="name"]').value,
+      email: document.querySelector('[name="email"]').value,
+      password: document.querySelector('[name="password"]').value
+    };
+
+    const response = await fetch("/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(user)
+    });
+
+    if (response.ok) {
+      alert("Registration successful!");
+    } else {
+      alert("Registration failed. Please check your information.");
+    }
+  });
+</script>
+
+
+<p><a href="/">Back to Home</a></p>
+</body>
+</html>
