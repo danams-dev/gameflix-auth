@@ -51,6 +51,7 @@ class AuthServiceTest {
         assertNotNull(result);
         assertEquals("test@gmail.com", result.getEmail());
         assertEquals("USER", result.getRole());
+        assertEquals("INACTIVE", result.getSubscriptionStatus());
         verify(userRepository).save(any(User.class));
     }
 
