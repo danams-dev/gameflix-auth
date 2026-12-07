@@ -1,9 +1,9 @@
-## Final Project – GameFlix Application
-**Name:** Dana Santine
-**Instructor:** Dr. Alan Robert Peslak
-**Course:** HCDD 412 – Complex Software Systems  
-**Date:** December 7, 2026  
-**Final Presentation:** December 8, 2026
+## Final Project - GameFlix Application
+Name: Dana Santine
+Instructor: Dr. Alan Robert Peslak
+Course: HCDD 412 – Complex Software Systems  
+Date: December 7, 2026  
+Final Presentation: December 8, 2026
 
 ### Project Overview
 - This is the final version of my GameFlix application, developed throughout Modules 1–6 of HCDD 412.
@@ -28,7 +28,6 @@
 The final project demonstration includes a walkthrough of the frontend and backend, working features, automated testing, and ideas for future improvements.
 
 ### Future Improvements
-Future enhancements:
 - Game searching and filtering 
 - Additional administrator functions for editing and deleting games
 - Improvements to the user interface
