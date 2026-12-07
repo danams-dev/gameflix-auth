@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <title>My GameFlix Library</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <h1>My Game Library</h1>
@@ -39,6 +40,27 @@
       gameIds.forEach(id => {
         const item = document.createElement("li");
         item.textContent = gameNames[id] || "Game " + id;
+
+        const removeButton = document.createElement("button");
+        removeButton.textContent = "Remove";
+
+        removeButton.onclick = async function() {
+          const response = await fetch("/api/library/" + id, {
+            method: "DELETE",
+            headers: {
+              "Authorization": "Bearer " + token
+            }
+          });
+
+          if (response.ok) {
+            item.remove();
+            alert("Game removed from library!");
+          } else {
+            alert("Unable to remove game.");
+          }
+        };
+
+        item.appendChild(removeButton);
         list.appendChild(item);
       });
     } else {

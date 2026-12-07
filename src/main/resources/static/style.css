@@ -1,0 +1,95 @@
+/* GameFlix Stylesheet */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #faf8fa;
+    color: #17171b;
+    text-align: center;
+    margin: 0;
+    padding: 30px;
+}
+
+h1 {
+    color: #77294f;
+    font-size: 36px;
+}
+
+h2, h3 {
+    color: #77294f;
+}
+
+p {
+    line-height: 1.6;
+}
+
+button {
+    background-color: #77294f;
+    color: white;
+    border: 2px solid #77294f;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #5c1e3c;
+    border-color: #41a6ad;
+}
+
+input {
+    padding: 12px;
+    margin: 8px;
+    border: 1px solid #bdb5bb;
+    border-radius: 7px;
+    background-color: white;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: 2px solid #41a6ad;
+    border-color: #41a6ad;
+}
+
+a {
+    color: #77294f;
+    font-weight: bold;
+}
+
+a:hover {
+    color: #25868d;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    background-color: white;
+    border: 1px solid #ded5db;
+    border-left: 4px solid #41a6ad;
+    border-radius: 10px;
+    padding: 18px;
+    margin: 12px auto;
+    max-width: 480px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+img {
+    max-width: 100%;
+    border-radius: 12px;
+}
+
+form {
+    background-color: white;
+    padding: 25px;
+    border: 1px solid #e4dce1;
+    border-radius: 12px;
+    max-width: 450px;
+    margin: 20px auto;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}

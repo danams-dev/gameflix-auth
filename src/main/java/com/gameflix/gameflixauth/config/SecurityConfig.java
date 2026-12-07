@@ -86,6 +86,7 @@ public class SecurityConfig {
                                 "/gaming.jpeg",
                                 "/api/auth/register",
                                 "/api/auth/login",
+                                "/style.css",
                                 "/error"  // allows Spring to return its normal error response when @Valid, etc. fails
                         ).permitAll()
                         .requestMatchers("/api/admin/**").hasAuthority("ADMIN")

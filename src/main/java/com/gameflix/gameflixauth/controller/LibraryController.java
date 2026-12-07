@@ -53,4 +53,22 @@ public class LibraryController {
                 })
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
+
+    @DeleteMapping("/{gameId}")
+    public ResponseEntity<String> removeGame(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable Long gameId) {
+
+        return userRepository.findByEmail(jwt.getSubject())
+                .map(user -> {
+                    return libraryRepository
+                            .findByUserUserIdAndGameId(user.getUserId(), gameId)
+                            .map(entry -> {
+                                libraryRepository.delete(entry);
+                                return ResponseEntity.ok("Game removed from library");
+                            })
+                            .orElseGet(() -> ResponseEntity.notFound().build());
+                })
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
 }
