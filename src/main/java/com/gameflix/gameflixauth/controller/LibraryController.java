@@ -42,6 +42,11 @@ public class LibraryController {
                                           @PathVariable Long gameId) {
         return userRepository.findByEmail(jwt.getSubject())
                 .map(user -> {
+                    if (!"ACTIVE".equals(user.getSubscriptionStatus())) {
+                        return ResponseEntity.status(403)
+                                .body("A subscription is required to add games");
+                    }
+
                     if (libraryRepository
                             .findByUserUserIdAndGameId(user.getUserId(), gameId)
                             .isPresent()) {
